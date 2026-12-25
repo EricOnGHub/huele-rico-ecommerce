@@ -12,35 +12,38 @@ function visual(p){
  img+'<div class="catalog-photo-fallback" '+(photo?'hidden':'')+'><span>'+p.brand+'</span><strong>'+p.name+'</strong><small>'+(language==='es'?'VER FOTO EN REFERENCIA':'PHOTO UNAVAILABLE')+'</small></div>'+
  '<span class="catalog-photo-credit">'+(photo?'Photo: '+photo.source:'')+'</span></div>';
 }
-function renderProducts(){const count=document.querySelector('#savedCount');if(count)count.textContent=favorites.length;const list=filtered();const result=document.querySelector('#productCount');if(result)result.textContent=language==='es'?list.length+' fragancias en vista previa':list.length+' fragrance previews';$('#products').innerHTML=list.map(p=>'<article class="product"><a class="product-image-link" href="./product.html?id='+p.id+'" aria-label="'+p.name+'">'+visual(p)+'</a><button class="wishlist-button" data-favorite="'+p.id+'" aria-label="'+(language==='es'?'Guardar fragancia':'Save fragrance')+'" aria-pressed="'+favorites.includes(p.id)+'">'+(favorites.includes(p.id)?'♥':'♡')+'</button><div class="product-copy"><p class="product-brand">'+p.brand+'</p><a class="product-title" href="./product.html?id='+p.id+'">'+p.name+'</a><div class="product-meta">'+p.size+' · '+p.type+'</div><p class="product-scent-profile">'+p.notes+'</p><div class="catalog-availability">'+(language==='es'?'PRECIOS Y DISPONIBILIDAD PRÓXIMAMENTE':'PRICES & AVAILABILITY COMING SOON')+'</div><div class="product-ctas"><a class="quick-inline" href="./product.html?id='+p.id+'">'+(language==='es'?'VER DETALLES →':'VIEW DETAILS →')+'</a><button class="quick-inline" data-detail="'+p.id+'">'+(language==='es'?'VISTA RÁPIDA':'QUICK VIEW')+'</button></div></div></article>').join('')||'<p class="empty">'+(language==='es'?'No hay resultados. Prueba otros filtros.':'No matching fragrances. Try clearing the filters.')+'</p>';renderArabSearchResults()
+function renderProducts(){const count=document.querySelector('#savedCount');if(count)count.textContent=favorites.length;const list=filtered();const result=document.querySelector('#productCount');if(result)result.textContent=language==='es'?list.length+' fragancias en vista previa':list.length+' fragrance previews';$('#products').innerHTML=list.map(p=>'<article class="product"><a class="product-image-link" href="./product.html?id='+p.id+'" aria-label="'+p.name+'">'+visual(p)+'</a><button class="wishlist-button" data-favorite="'+p.id+'" aria-label="'+(language==='es'?'Guardar fragancia':'Save fragrance')+'" aria-pressed="'+favorites.includes(p.id)+'">'+(favorites.includes(p.id)?'♥':'♡')+'</button><div class="product-copy"><p class="product-brand">'+p.brand+'</p><a class="product-title" href="./product.html?id='+p.id+'">'+p.name+'</a><div class="product-meta">'+p.size+' · '+p.type+'</div><p class="product-scent-profile">'+p.notes+'</p><div class="catalog-availability">'+(language==='es'?'PRECIOS Y DISPONIBILIDAD PRÓXIMAMENTE':'PRICES & AVAILABILITY COMING SOON')+'</div><div class="product-ctas"><a class="quick-inline" href="./product.html?id='+p.id+'">'+(language==='es'?'VER DETALLES →':'VIEW DETAILS →')+'</a><button class="quick-inline" data-detail="'+p.id+'">'+(language==='es'?'VISTA RÁPIDA':'QUICK VIEW')+'</button></div></div></article>').join('')||'<p class="empty">'+(language==='es'?'No hay resultados. Prueba otros filtros.':'No matching fragrances. Try clearing the filters.')+'</p>';renderUnifiedSearchResults()
 }
-/* Search all homepage categories, including the separate Arab fragrance gallery. */
-function renderArabSearchResults(){
- const search=document.querySelector('#search'),target=document.querySelector('#arabSearchResults'),source=document.querySelector('#arab-perfumes .arab-product-grid');
- if(!search||!target||!source)return;
- const query=search.value.trim();
- target.replaceChildren();target.hidden=!query;
- if(!query)return;
- const normalize=s=>s.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const needle=normalize(query);
- const matches=[...source.querySelectorAll('.arab-product-card')].filter(card=>normalize([
+/* Render all search hits together in the main grid, without duplicates. */
+function renderUnifiedSearchResults(){
+ const input=document.querySelector('#search'),grid=document.querySelector('#products');
+ const source=document.querySelector('#arab-perfumes .arab-product-grid');
+ const count=document.querySelector('#productCount');
+ const legacy=document.querySelector('#arabSearchResults');
+ if(legacy){legacy.replaceChildren();legacy.hidden=true;}
+ if(!input||!grid||!source)return;
+ const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const q=normalize(input.value.trim());
+ if(!q)return;
+ const cards=[...source.querySelectorAll('.arab-product-card')].filter(card=>normalize([
   card.querySelector('.arab-product-brand')?.textContent||'',
   card.querySelector('h3')?.textContent||'',
   card.querySelector('.arab-product-notes')?.textContent||''
- ].join(' ')).includes(needle));
- const count=filtered().length,es=language==='es',result=document.querySelector('#productCount');
- if(result)result.textContent=(count+matches.length)+(es?' fragancias encontradas':' fragrances found');
- if(count===0&&matches.length)document.querySelector('#products')?.replaceChildren();
- if(!matches.length){
-  if(!count){const empty=document.createElement('p');empty.className='arab-search-empty';empty.textContent=es?'No encontramos fragancias que coincidan.':'No matching fragrances found.';target.append(empty);}
-  else target.hidden=true;
-  return;
+ ].join(' ')).includes(q));
+ const arabNames=cards.map(c=>normalize(c.querySelector('h3')?.textContent||''));
+ for(const card of [...grid.querySelectorAll('.product')]){
+  const title=normalize(card.querySelector('.product-title')?.textContent||'');
+  if(arabNames.some(name=>name.includes(title)||title.includes(name.replace(/ (edt|edp|eau de toilette|eau de parfum)$/i,''))))card.remove();
  }
- const heading=document.createElement('h3');heading.className='arab-search-title';
- heading.textContent=es?'Perfumes árabes que coinciden ('+matches.length+')':'Matching Arab perfumes ('+matches.length+')';
- const grid=document.createElement('div');grid.className='arab-product-grid arab-search-grid';
- matches.forEach(card=>grid.append(card.cloneNode(true)));
- target.append(heading,grid);
+ if(cards.length)grid.querySelector('.empty')?.remove();
+ for(const card of cards){const result=card.cloneNode(true);result.classList.add('arab-search-match');grid.append(result);}
+ const total=grid.querySelectorAll('.product,.arab-search-match').length;
+ if(count)count.textContent=total+(language==='es'?' fragancias encontradas':' fragrances found');
+ if(total===0&&!grid.querySelector('.empty')){
+  const empty=document.createElement('p');empty.className='empty';
+  empty.textContent=language==='es'?'No encontramos fragancias que coincidan.':'No matching fragrances found.';
+  grid.append(empty);
+ }
 }
 
 function persist(){localStorage.setItem('huele-cart-top40',JSON.stringify(cart));renderCart()}
