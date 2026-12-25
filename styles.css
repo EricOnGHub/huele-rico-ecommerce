@@ -144,3 +144,30 @@ img{max-width:100%}
 .arab-brand-note{font-size:10px;color:#dfcdd8;margin-top:18px}
 @media(max-width:900px){.arab-perfumes-inner{grid-template-columns:1fr;gap:27px}.arab-perfumes-section{padding:50px 0;margin-bottom:45px}}
 @media(max-width:520px){.arab-perfumes-section{padding:42px 0}.arab-perfumes-brands{padding:16px}.arab-brand-grid{gap:8px}.arab-brand-grid span{font-size:15px;min-height:62px}}
+
+/* Top ten Arab fragrances — photographic product cards & verified external price references */
+.arab-collection{margin-top:45px}
+.arab-collection-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:22px}
+.arab-collection-heading h3{font:500 clamp(25px,3vw,37px)/1.17 var(--serif);margin:0;color:#f7e6d4}
+.arab-collection-heading h3 span{display:block;font:500 12px/1.8 var(--sans);color:#ebcbaa;margin-top:4px}
+.arab-collection-heading>p{max-width:490px;font-size:11px;color:#ddcbd8;margin:0}
+.arab-product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.arab-product-card{min-width:0;background:#fff;color:#2e2430;overflow:hidden;display:flex;flex-direction:column}
+.arab-product-photo{position:relative;aspect-ratio:4/5;background:#f8f5f3;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.arab-product-photo img{width:100%;height:100%;display:block;object-fit:contain;padding:15px}
+.arab-product-number{position:absolute;top:9px;left:9px;background:#45263e;color:#fff;border-radius:18px;padding:3px 9px;font-size:10px;z-index:1}
+.arab-photo-fallback{padding:15px;text-align:center;font-size:11px;letter-spacing:1px}.arab-photo-fallback strong{display:block;font:500 20px/1.2 var(--serif);margin-top:10px;letter-spacing:0}
+.arab-product-copy{display:flex;flex-direction:column;flex:1;padding:15px}
+.arab-product-brand{font-size:10px;color:#895a6e;font-weight:700;letter-spacing:.8px;margin:0 0 7px}
+.arab-product-copy h3{font:600 17px/1.25 var(--serif);margin:0 0 8px}
+.arab-product-notes{font-size:11px;color:#655b62;margin:0 0 4px}
+.arab-product-size{font-size:10px;color:#8a7882;margin:0 0 15px}
+.arab-price-label{font-size:9px;letter-spacing:.4px;color:#73616a;font-weight:700;line-height:1.5;margin:auto 0 1px}
+.arab-price{font-size:24px;font-weight:800;color:var(--plum)}
+.arab-source{font-size:10px;line-height:1.4;color:#70646b;margin:0 0 13px}
+.arab-product-link{border:1px solid #c6a4b6;text-align:center;color:var(--plum);font-size:10px;font-weight:800;padding:10px 6px;margin-top:auto}
+.arab-product-link:hover{background:var(--plum);color:white}
+.arab-photo-credit{font-size:9px;color:#897c84;margin:9px 0 0}
+.arab-legal-note{font-size:11px;line-height:1.65;color:#e2cad8;margin:25px 0 0}
+@media(max-width:1150px){.arab-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:780px){.arab-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.arab-collection-heading{display:block}.arab-collection-heading>p{margin-top:12px}.arab-product-copy{padding:12px}.arab-product-copy h3{font-size:16px}.arab-product-photo img{padding:9px}}
