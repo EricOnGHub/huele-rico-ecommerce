@@ -181,3 +181,12 @@ img{max-width:100%}
 #products .arab-search-match .arab-product-copy{min-width:0}
 #products img[hidden],#products .catalog-photo-fallback[hidden],.arab-product-photo img[hidden]{display:none!important}
 #products .product-visual--genuine .catalog-photo-fallback:not([hidden]){display:flex;min-height:220px}
+
+/* Always show both English and Spanish in the primary navigation, regardless of the selected interface language. */
+.header nav{gap:clamp(9px,1.4vw,22px);align-items:center;flex:1;justify-content:space-between}
+.header nav a{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;gap:3px;text-align:center;line-height:1.25;white-space:normal;letter-spacing:.6px}
+.header nav .nav-en{font-size:10px;font-weight:800}
+.header nav .nav-es{font-size:9px;font-weight:600;color:#715d6b}
+.header nav a:hover .nav-es{color:#a67739}
+@media(max-width:1180px) and (min-width:681px){.header{gap:15px;padding-left:20px;padding-right:20px}.header nav{gap:8px}.header nav .nav-en{font-size:9px}.header nav .nav-es{font-size:8px}.header-actions{gap:8px}}
+@media(max-width:680px){.header nav.menu-open a{display:flex;align-items:flex-start;text-align:left;white-space:normal;padding:12px 4px;gap:3px}.header nav.menu-open .nav-en{font-size:13px}.header nav.menu-open .nav-es{font-size:11px}}
