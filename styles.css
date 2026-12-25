@@ -171,3 +171,6 @@ img{max-width:100%}
 .arab-legal-note{font-size:11px;line-height:1.65;color:#e2cad8;margin:25px 0 0}
 @media(max-width:1150px){.arab-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:780px){.arab-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.arab-collection-heading{display:block}.arab-collection-heading>p{margin-top:12px}.arab-product-copy{padding:12px}.arab-product-copy h3{font-size:16px}.arab-product-photo img{padding:9px}}
+
+/* Unified catalog search: matching Arab perfumes are visible immediately below the search box and main results. */
+.arab-search-results[hidden]{display:none}.arab-search-results{margin:28px 0 20px}.arab-search-title{font:500 clamp(24px,3vw,36px)/1.2 var(--serif);color:var(--plum);margin:0 0 20px}.arab-search-grid .arab-product-card{border:1px solid var(--line)}.arab-search-empty{font-size:14px;color:#73616a}.arab-search-results .arab-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:720px){.arab-search-results .arab-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
