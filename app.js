@@ -21,7 +21,7 @@ function renderArabSearchResults(){
  const query=search.value.trim();
  target.replaceChildren();target.hidden=!query;
  if(!query)return;
- const normalize=s=>s.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const normalize=s=>s.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const needle=normalize(query);
  const matches=[...source.querySelectorAll('.arab-product-card')].filter(card=>normalize([
   card.querySelector('.arab-product-brand')?.textContent||'',
