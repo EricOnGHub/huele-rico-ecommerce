@@ -126,3 +126,21 @@ img{max-width:100%}
 .related-photo .catalog-photo-fallback{font-size:12px}
 #budgetFilter,.discovery-field:has(#budgetFilter),#finder,#fragranceQuiz{display:none!important}
 @media(max-width:680px){.product-visual--genuine .catalog-bottle-image{padding:23px 8px 18px}.catalog-photo-credit{font-size:8px}.detail-real-photo{height:330px}.detail-real-photo img{padding:15px}.related-photo{height:125px}.trend-photo img{padding:10px}}
+
+/* Arab Perfumes collection preview / mobile-friendly category anchor */
+#arab-perfumes{scroll-margin-top:115px}
+.arab-perfumes-section{padding:70px 0;margin:0 0 72px;background:linear-gradient(120deg,#241626 0%,#49253e 54%,#754e50 100%);color:#fff}
+.arab-perfumes-inner{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:64px}
+.arab-perfumes-section .eyebrow{color:#e5c48b}
+.arab-perfumes-intro h2{font:500 clamp(38px,5vw,66px)/1.12 var(--serif);margin:0 0 19px;color:#f8efe3}
+.arab-perfumes-intro>p:not(.eyebrow){max-width:560px;color:#e7dbe1;font-size:15px}
+.arab-coming-soon{font-size:11px!important;letter-spacing:.6px;font-weight:700;color:#f2d49d!important;margin:20px 0}
+.arab-shop-link{display:inline-block;border:1px solid #e5bd84;padding:12px 18px;color:#f6ddb8;font-size:11px;font-weight:700;letter-spacing:.8px}
+.arab-shop-link:hover{background:#e5bd84;color:#261623}
+.arab-perfumes-brands{padding:29px;border:1px solid #d9c4ba70;background:#fff0;border-radius:3px}
+.arab-brand-heading{font-size:10px;font-weight:700;letter-spacing:2px;color:#f2d49d;margin:0 0 22px}
+.arab-brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.arab-brand-grid span{display:grid;place-items:center;min-height:75px;padding:10px;border:1px solid #e9d6ca70;background:#ffffff0b;font:500 18px var(--serif);text-align:center;color:#fff4e8}
+.arab-brand-note{font-size:10px;color:#dfcdd8;margin-top:18px}
+@media(max-width:900px){.arab-perfumes-inner{grid-template-columns:1fr;gap:27px}.arab-perfumes-section{padding:50px 0;margin-bottom:45px}}
+@media(max-width:520px){.arab-perfumes-section{padding:42px 0}.arab-perfumes-brands{padding:16px}.arab-brand-grid{gap:8px}.arab-brand-grid span{font-size:15px;min-height:62px}}
